@@ -2,7 +2,6 @@
 
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
-import nibabel as nib
 import numpy as np
 import torch
 from torch.utils.data import Dataset
@@ -91,6 +90,7 @@ class BraTS3DDataset(Dataset):
         return len(self.subject_dirs)
 
     def _load_subject(self, subject_dir: Path) -> Tuple[np.ndarray, np.ndarray]:
+        import nibabel as nib
         channels = []
         for mod in self.modalities:
             mod_path = _find_modality_file(subject_dir, mod)
@@ -137,3 +137,4 @@ class BraTS3DDataset(Dataset):
             "mask": torch.from_numpy(np.ascontiguousarray(mask)).long(),
             "subject_id": subject_dir.name,
         }
+
