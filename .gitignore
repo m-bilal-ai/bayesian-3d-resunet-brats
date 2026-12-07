@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Medical Imaging Datasets, Checkpoints & Drafts
+data/
+*.nii
+*.nii.gz
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+runs/
+wandb/
+paper/drafts/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
