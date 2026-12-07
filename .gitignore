@@ -1,4 +1,4 @@
-# Byte-compiled / optimized / DLL files
+﻿# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
 *$py.class
@@ -223,7 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Medical Imaging Datasets, Checkpoints & Drafts
-data/
+/data/
 *.nii
 *.nii.gz
 checkpoints/
@@ -239,3 +239,4 @@ paper/drafts/
 *.log
 *.out
 *.synctex.gz
+
