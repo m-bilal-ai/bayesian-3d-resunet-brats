@@ -1,11 +1,11 @@
-﻿# Master Experiment Configuration: Bayesian 3D Residual U-Net (BraTS)
+﻿# Master Experiment Configuration: Bayesian 3D Residual U-Net (BraTS2020)
 experiment:
   name: bayesian_3d_resunet_brats
   seed: 42
   device: cuda
 
 data:
-  dataset_root: /kaggle/input/brats20-dataset-training-validation/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData
+  dataset_root: /kaggle/input/datasets/awsaf49/brats20-dataset-training-validation/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData
   modalities: ["t1", "t1ce", "t2", "flair"]
   patch_size: [128, 128, 128]
   foreground_crop_prob: 0.85
@@ -17,14 +17,14 @@ data:
 
 model:
   in_channels: 4
-  num_classes: 4          # 0: Background, 1: NCR/NET, 2: ED, 4 -> 3: ET
+  num_classes: 4          # 0: Background, 1: NCR/NET, 2: ED, 3: ET (remapped from 4)
   base_channels: 32
   dropout_rate: 0.20      # Spatial Dropout3d active at train and MC inference time
 
 training:
   epochs: 80
   batch_size: 2
-  grad_accum_steps: 2     # Effective batch size = 4 on 16GB T4/P100 GPU
+  grad_accum_steps: 2     # Effective batch size = 4 on Tesla T4 GPU
   learning_rate: 0.0003
   weight_decay: 0.00001
   dice_weight: 0.50
