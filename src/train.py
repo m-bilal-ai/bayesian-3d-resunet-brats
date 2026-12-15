@@ -155,3 +155,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    )
+    print(f"Saved CSV log: {csv_path}")
+    print(f"Saved best checkpoint (mean Dice={best_mean_dice:.4f}) and last checkpoint: {last_ckpt}")
+
+
+if __name__ == "__main__":
+    main()
