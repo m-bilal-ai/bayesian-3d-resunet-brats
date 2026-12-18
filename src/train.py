@@ -81,6 +81,7 @@ def main() -> None:
     parser.add_argument("--dropout", type=float, default=None)
     parser.add_argument("--run-name", type=str, default="bayesian_resunet3d")
     parser.add_argument("--log-dir", type=str, default="runs")
+    parser.add_argument("--ckpt-dir", type=str, default=None)
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as f:
@@ -141,7 +142,7 @@ def main() -> None:
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     grad_accum = int(cfg["training"]["grad_accum_steps"])
 
-    ckpt_dir = Path(cfg["training"]["checkpoint_dir"])
+    ckpt_dir = Path(cfg["training"]["checkpoint_dir"] if args.ckpt_dir is None else args.ckpt_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     log_dir = Path(args.log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -218,3 +219,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
